@@ -84,11 +84,18 @@ footer{color:#e8bd88}
   .card{padding:20px}
   .wheel-wrap{width:min(450px,100%)}
 }
+
+.search-control{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#4b111c;border:1px solid #c98b42;padding:9px 14px;border-radius:12px;color:#ffe0a0;font-size:14px;font-weight:700}
+.search-control input{width:min(280px,65vw);min-width:170px;background:#230d17;border:1px solid #b77b43;border-radius:8px;padding:9px 11px;color:#fff4d6;font:inherit;outline:none}
+.search-control input::placeholder{color:#d9b99a}
+.search-control input:focus{border-color:#ffe18a;box-shadow:0 0 0 2px #ffe18a33}
+.card.search-hidden{display:none}
+@media(max-width:600px){.search-control{width:100%;justify-content:space-between}.search-control input{flex:1;min-width:130px}}
 </style>
 </head>
 <body>
 <header><h1>🎲 Vòng quay random tướng</h1><p>Vòng Quay Random · Sắc xuân rực rỡ, quay tướng đón lộc đầu năm!</p></header>
-<main><div class="toolbar"><button id="spinAll">⚡ QUAY TẤT CẢ</button><button id="reset">↻ Đặt lại</button><label class="duration-control" for="spinDuration">⏱ Thời gian quay <input id="spinDuration" type="range" min="6" max="20" step="1" value="6"><strong id="durationValue">6 giây</strong></label></div><section class="grid" id="wheels"></section></main>
+<main><div class="toolbar"><button id="spinAll">⚡ QUAY TẤT CẢ</button><button id="reset">↻ Đặt lại</button><label class="duration-control" for="spinDuration">⏱ Thời gian quay <input id="spinDuration" type="range" min="6" max="20" step="1" value="6"><strong id="durationValue">6 giây</strong></label><label class="search-control" for="wheelSearch">🔎 Tìm kiếm vòng quay <input id="wheelSearch" type="search" placeholder="Nhập tên vòng quay: Top, Jungle, Ad..."></label></div><section class="grid" id="wheels"></section></main>
 <footer>Danh sách gồm 144 tướng Wild Rift. Các vòng quay ưu tiên vị trí sở trường/truyền thống; một số tướng đa vị trí xuất hiện ở nhiều vòng.</footer>
 <script>
 const lanes=[
@@ -110,5 +117,6 @@ function spin(key){const s=states[key];if(s.busy)return;const duration=Number(do
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.spin)spin(b.dataset.spin);if(b.dataset.pick){const name=pick(b.dataset.pick);finish(b.dataset.pick,name)}if(b.dataset.shuffle)shuffleWheel(b.dataset.shuffle)});
 document.getElementById('spinAll').addEventListener('click',()=>lanes.forEach(l=>spin(l.key)));
 document.getElementById('spinDuration').addEventListener('input',e=>{document.getElementById('durationValue').textContent=e.target.value+' giây'});
+document.getElementById('wheelSearch').addEventListener('input',e=>{const q=e.target.value.trim().toLocaleLowerCase('vi');document.querySelectorAll('#wheels .card').forEach(card=>{const title=card.querySelector('.lane')?.textContent.toLocaleLowerCase('vi')||'';card.classList.toggle('search-hidden',!title.includes(q))})});
 document.getElementById('reset').addEventListener('click',()=>lanes.forEach(l=>{if(states[l.key].busy)return;states[l.key].turn=0;document.getElementById('wheel-'+l.key).style.transition='none';document.getElementById('wheel-'+l.key).style.transform='rotate(0deg)';requestAnimationFrame(()=>document.getElementById('wheel-'+l.key).style.transition='transform '+document.getElementById('spinDuration').value+'s cubic-bezier(.12,.78,.12,1)');document.getElementById('label-'+l.key).textContent='SẴN SÀNG?';document.querySelector('#result-'+l.key+' strong').textContent='Chưa quay'}));
 </script></body></html>
