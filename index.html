@@ -165,5 +165,5 @@ document.addEventListener('change',e=>{if(e.target.matches('[data-mode]'))states
 document.getElementById('spinAll').addEventListener('click',()=>lanes.forEach(l=>spin(l.key)));
 document.getElementById('spinDuration').addEventListener('input',e=>{document.getElementById('durationValue').textContent=e.target.value+' giây'});
 document.getElementById('wheelSearch').addEventListener('input',e=>{const q=e.target.value.trim().toLocaleLowerCase('vi');document.querySelectorAll('#wheels .card').forEach(card=>{const title=card.querySelector('.lane')?.textContent.toLocaleLowerCase('vi')||'';card.classList.toggle('search-hidden',!title.includes(q))})});
-document.getElementById('reset').addEventListener('click',()=>lanes.forEach(l=>resetWheel(l.key)));
+document.getElementById('reset').addEventListener('click',()=>lanes.forEach(l=>{resetWheel(l.key);states[l.key].history=[];const panel=document.getElementById('history-'+l.key);if(panel)panel.hidden=true;updateHistory(l.key)}));
 </script></body></html>
