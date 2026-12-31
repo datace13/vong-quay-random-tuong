@@ -86,16 +86,16 @@ footer{color:#e8bd88}
 }
 
 .search-control{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#4b111c;border:1px solid #c98b42;padding:9px 14px;border-radius:12px;color:#ffe0a0;font-size:14px;font-weight:700}
-.search-control input{width:min(280px,65vw);min-width:170px;background:#230d17;border:1px solid #b77b43;border-radius:8px;padding:9px 11px;color:#fff4d6;font:inherit;outline:none}
-.search-control input::placeholder{color:#d9b99a}
-.search-control input:focus{border-color:#ffe18a;box-shadow:0 0 0 2px #ffe18a33}
+.search-control select{width:min(280px,65vw);min-width:190px;background:#230d17;border:1px solid #b77b43;border-radius:8px;padding:9px 11px;color:#fff4d6;font:inherit;outline:none;cursor:pointer}
+.search-control select:focus{border-color:#ffe18a;box-shadow:0 0 0 2px #ffe18a33}
+.search-control option{background:#230d17;color:#fff4d6}
 .card.search-hidden{display:none}
-@media(max-width:600px){.search-control{width:100%;justify-content:space-between}.search-control input{flex:1;min-width:130px}}
+@media(max-width:600px){.search-control{width:100%;justify-content:space-between}.search-control select{flex:1;min-width:130px}}
 </style>
 </head>
 <body>
 <header><h1>🎲 Vòng quay random tướng</h1><p>Vòng Quay Random · Sắc xuân rực rỡ, quay tướng đón lộc đầu năm!</p></header>
-<main><div class="toolbar"><button id="spinAll">⚡ QUAY TẤT CẢ</button><button id="reset">↻ Đặt lại</button><label class="duration-control" for="spinDuration">⏱ Thời gian quay <input id="spinDuration" type="range" min="6" max="20" step="1" value="6"><strong id="durationValue">6 giây</strong></label><label class="search-control" for="wheelSearch">🔎 Tìm kiếm vòng quay <input id="wheelSearch" type="search" placeholder="Nhập tên vòng quay: Top, Jungle, Ad..."></label></div><section class="grid" id="wheels"></section></main>
+<main><div class="toolbar"><button id="spinAll">⚡ QUAY TẤT CẢ</button><button id="reset">↻ Đặt lại</button><label class="duration-control" for="spinDuration">⏱ Thời gian quay <input id="spinDuration" type="range" min="6" max="20" step="1" value="6"><strong id="durationValue">6 giây</strong></label><label class="search-control" for="wheelSearch">🔎 Chọn vòng quay <select id="wheelSearch"><option value="">Tất cả vòng quay</option><option value="Tất Cả Các Tướng">Tất Cả Các Tướng</option><option value="Chọn Lane">Chọn Lane</option><option value="Top">Top</option><option value="Jungle">Jungle</option><option value="mid">Mid</option><option value="Ad">Ad</option><option value="support">Support</option></select></label></div><section class="grid" id="wheels"></section></main>
 <footer>Danh sách gồm 144 tướng Wild Rift. Các vòng quay ưu tiên vị trí sở trường/truyền thống; một số tướng đa vị trí xuất hiện ở nhiều vòng.</footer>
 <script>
 const lanes=[
