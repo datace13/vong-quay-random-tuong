@@ -21,10 +21,43 @@ button{border:1px solid var(--line);background:#1a2747;color:var(--text);padding
 .card-actions{display:flex;gap:9px}.card-actions button{flex:1}.spin{background:linear-gradient(120deg,#f0c66e,#d98d46);color:#241a0b;border:0}.pool{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.7}.pool summary{cursor:pointer;color:#c8d2ed;font-weight:700}.pool p{margin:7px 0 0}
 footer{text-align:center;color:#7281a5;font-size:12px;padding:0 16px 30px}
 @media(max-width:420px){.card{padding:15px}.wheel-wrap{margin:18px auto}.card-head{align-items:flex-start}}
+
+/* Tet festive theme */
+body{background:radial-gradient(ellipse at 50% -10%,#8d1720 0,#4b101b 34%,#180d19 72%,#090b17 100%)}
+header h1{color:#ffe3a0;text-shadow:0 3px 0 #8c1c22,0 0 24px #ffbf4a88}
+header p{color:#ffd98a}
+header:after{content:"✦  🌸  🏮  CHÚC MỪNG NĂM MỚI  🏮  🌸  ✦";display:block;margin:15px auto 0;color:#ffda83;font-size:clamp(11px,2.5vw,15px);font-weight:900;letter-spacing:1.5px;text-shadow:0 2px 8px #ffb52d66}
+.card{position:relative;overflow:hidden;background:linear-gradient(145deg,#7e1822 0%,#4a101b 48%,#27121e 100%);border:1px solid #e8b85b;box-shadow:0 12px 35px #0008,0 0 0 2px #7d252b55,inset 0 0 28px #f7c45b12}
+.card:before{content:"🌸";position:absolute;right:12px;top:8px;font-size:25px;opacity:.8;pointer-events:none;filter:drop-shadow(0 2px 4px #26060a)}
+.card:after{content:"🏮";position:absolute;left:10px;bottom:9px;font-size:22px;opacity:.65;pointer-events:none}
+.card-head,.wheel-wrap,.result,.card-actions,.pool{position:relative;z-index:1}
+.lane{color:#ffe2a0;text-shadow:0 2px 4px #25070a}
+.lane small{color:#f5c9a0}
+.wheel-wrap:before,.wheel-wrap:after{position:absolute;z-index:0;pointer-events:none;font-size:25px;filter:drop-shadow(0 2px 4px #1d0708)}
+.wheel-wrap:before{content:"🌼";left:-8px;top:4px}
+.wheel-wrap:after{content:"🌸";right:-8px;bottom:4px}
+.wheel{border-color:#ffdf8a;box-shadow:0 0 0 5px #8f2029,0 0 0 8px #e9b64d,0 12px 28px #0009}
+.wheel-lines line{stroke:#501018;stroke-width:.85}
+.wheel-label{background:linear-gradient(145deg,#8f1824,#4d101b);color:#ffe7ae;border-color:#ffdc83;text-shadow:0 1px 3px #23060a}
+.wheel:after{background:linear-gradient(145deg,#fff0b4,#e6a92e);border-color:#8a1e22}
+.wheel-center{background:linear-gradient(145deg,#fff0b4,#e5a52b);color:#74151d;box-shadow:0 2px 10px #0009,0 0 0 2px #ffe6a2}
+.pointer{border-top-color:#ffe18a}
+.result{background:linear-gradient(120deg,#3a0d18,#64141e);border-color:#c78c42}
+.result span{color:#f4cda0}.result strong{color:#ffe08a;text-shadow:0 1px 8px #ffbc4d55}
+.spin{background:linear-gradient(120deg,#ffe39a,#e8a52e);color:#68141c;border:1px solid #fff0bc;box-shadow:0 3px 0 #8a321d}
+button{border-color:#c98b42;background:#571721;color:#ffe9bd}
+button:hover{border-color:#ffe39a}
+#spinAll{background:linear-gradient(120deg,#ffe18a,#d93435);color:#67121a;border:1px solid #ffedb5}
+.duration-control{background:#4b111c;border-color:#c98b42;color:#ffe0a0}
+.duration-control strong{color:#ffe18a}
+.pool{color:#f2cba6}.pool summary{color:#ffe1a0}
+footer{color:#e8bd88}
+@media(max-width:420px){header{padding-top:28px}}
+
 </style>
 </head>
 <body>
-<header><h1>🎲 Vòng quay random tướng</h1><p>Vòng Quay Random</p></header>
+<header><h1>🎲 Vòng quay random tướng</h1><p>Vòng Quay Random · Sắc xuân rực rỡ, quay tướng đón lộc đầu năm!</p></header>
 <main><div class="toolbar"><button id="spinAll">⚡ QUAY TẤT CẢ</button><button id="reset">↻ Đặt lại</button><label class="duration-control" for="spinDuration">⏱ Thời gian quay <input id="spinDuration" type="range" min="10" max="20" step="1" value="10"><strong id="durationValue">10 giây</strong></label></div><section class="grid" id="wheels"></section></main>
 <footer>Danh sách gồm 144 tướng Wild Rift. Các vòng quay ưu tiên vị trí sở trường/truyền thống; một số tướng đa vị trí xuất hiện ở nhiều vòng.</footer>
 <script>
@@ -38,7 +71,7 @@ const lanes=[
 const allChampions=["Aatrox","Ahri","Akali","Akshan","Alistar","Ambessa","Amumu","Annie","Ashe","Aurelion Sol","Aurora","Bard","Blitzcrank","Brand","Braum","Caitlyn","Camille","Cho'Gath","Corki","Darius","Diana","Dr. Mundo","Draven","Ekko","Evelynn","Ezreal","Fiddlesticks","Fiora","Fizz","Galio","Garen","Gnar","Gragas","Graves","Gwen","Hecarim","Heimerdinger","Hwei","Irelia","Janna","Jarvan IV","Jax","Jayce","Jhin","Jinx","K'Sante","Kai'Sa","Kalista","Karma","Kassadin","Katarina","Kayle","Kayn","Kennen","Kha'Zix","Kindred","Kog'Maw","Lee Sin","Leona","Lillia","Lissandra","Lucian","Lulu","Lux","Malphite","Maokai","Master Yi","Mel","Milio","Miss Fortune","Mordekaiser","Morgana","Nami","Nasus","Nautilus","Nidalee","Nilah","Nocturne","Norra","Nunu & Willump","Olaf","Orianna","Ornn","Pantheon","Poppy","Pyke","Rakan","Rammus","Rek'Sai","Rell","Renekton","Rengar","Riven","Rumble","Ryze","Samira","Senna","Seraphine","Sett","Shen","Shyvana","Singed","Sion","Sivir","Skarner","Smolder","Sona","Soraka","Swain","Sylas","Syndra","Taliyah","Talon","Teemo","Thresh","Tristana","Tryndamere","Twisted Fate","Twitch","Urgot","Varus","Vayne","Veigar","Vel'Koz","Vex","Vi","Viego","Viktor","Vladimir","Volibear","Warwick","Wukong","Xayah","Xin Zhao","Yasuo","Yone","Yunara","Yuumi","Zed","Zeri","Ziggs","Zilean","Zoe","Zyra"].sort((a,b)=>a.localeCompare(b));
 lanes.unshift({key:"allchampions",name:"Tất Cả Các Tướng",sub:"Chọn ngẫu nhiên trong toàn bộ danh sách",icon:"🌟",champions:allChampions},{key:"lanechoice",name:"Chọn Lane",sub:"Chọn vị trí ngẫu nhiên",icon:"🎯",champions:["Top","Jungle","mid","Ad","support"]});
 const root=document.getElementById("wheels");const states={};
-function wheelMarkup(lane){const n=lane.champions.length;const colors=["#6b5de0","#28558a","#9b5cae","#237b83","#b36d43","#425da0","#7b4f91"];const stops=lane.champions.map((_,i)=>colors[i%colors.length]+" "+(i*360/n)+"deg "+((i+1)*360/n)+"deg").join(",");const names=lane.champions.map((name,i)=>{const a=(i+.5)*360/n;const r=a*Math.PI/180;const x=50+36*Math.sin(r);const y=50-36*Math.cos(r);return '<span class="wheel-name" style="left:'+x+'%;top:'+y+'%;transform:translate(-50%,-50%) rotate('+a+'deg)">'+name+'</span>'}).join("");return '<div class="wheel" id="wheel-'+lane.key+'" style="background:conic-gradient('+stops+')"><svg class="wheel-lines" viewBox="0 0 100 100" aria-hidden="true">'+lane.champions.map((_,i)=>{const a=i*2*Math.PI/n;return '<line x1="50" y1="50" x2="'+(50+50*Math.sin(a))+'" y2="'+(50-50*Math.cos(a))+'"/>'}).join("")+'</svg><div class="wheel-names">'+names+'</div><div class="wheel-label" id="label-'+lane.key+'">SẴN SÀNG?</div><button class="wheel-center" type="button" data-spin="'+lane.key+'">QUAY</button></div>'}
+function wheelMarkup(lane){const n=lane.champions.length;const colors=["#a7192d","#e6a52e","#7c1424","#f2c45c","#c52d36","#8b2029","#f5d27b"];const stops=lane.champions.map((_,i)=>colors[i%colors.length]+" "+(i*360/n)+"deg "+((i+1)*360/n)+"deg").join(",");const names=lane.champions.map((name,i)=>{const a=(i+.5)*360/n;const r=a*Math.PI/180;const x=50+36*Math.sin(r);const y=50-36*Math.cos(r);return '<span class="wheel-name" style="left:'+x+'%;top:'+y+'%;transform:translate(-50%,-50%) rotate('+a+'deg)">'+name+'</span>'}).join("");return '<div class="wheel" id="wheel-'+lane.key+'" style="background:conic-gradient('+stops+')"><svg class="wheel-lines" viewBox="0 0 100 100" aria-hidden="true">'+lane.champions.map((_,i)=>{const a=i*2*Math.PI/n;return '<line x1="50" y1="50" x2="'+(50+50*Math.sin(a))+'" y2="'+(50-50*Math.cos(a))+'"/>'}).join("")+'</svg><div class="wheel-names">'+names+'</div><div class="wheel-label" id="label-'+lane.key+'">SẴN SÀNG?</div><button class="wheel-center" type="button" data-spin="'+lane.key+'">QUAY</button></div>'}
 lanes.forEach((lane,i)=>{states[lane.key]={turn:0,busy:false};const card=document.createElement("article");card.className="card";card.innerHTML='<div class="card-head"><div class="lane">'+lane.icon+' '+lane.name+'<small>'+lane.sub+' · '+lane.champions.length+' tướng</small></div><button class="spin" data-spin="'+lane.key+'">QUAY</button></div><div class="wheel-wrap"><div class="pointer"></div>'+wheelMarkup(lane)+'</div><div class="result" id="result-'+lane.key+'"><span>Kết quả</span><strong>Chưa quay</strong></div><div class="card-actions"><button class="spin" data-spin="'+lane.key+'">🎯 Quay vị trí này</button><button data-pick="'+lane.key+'">Chọn nhanh</button></div><details class="pool"><summary>Xem danh sách tướng</summary><p>'+lane.champions.join(' · ')+'</p></details>';root.appendChild(card)});
 function pick(key){const lane=lanes.find(x=>x.key===key);return lane.champions[Math.floor(Math.random()*lane.champions.length)]}
 function finish(key,name){document.querySelector('#result-'+key+' strong').textContent=name;document.querySelector('#label-'+key).textContent=name}
