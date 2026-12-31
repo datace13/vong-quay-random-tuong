@@ -60,6 +60,30 @@ footer{color:#e8bd88}
 #wheel-allchampions .wheel-label{width:19%;font-size:7.5px}
 #wheel-allchampions .wheel-center{width:18%;font-size:8.5px}
 
+
+/* Laptop layout: larger wheels and roomier cards */
+@media (min-width: 1100px) {
+  main{width:min(1800px,97%);margin-bottom:56px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+  .card{padding:24px}
+  .lane{font-size:23px}
+  .wheel-wrap{width:min(470px,100%);margin:26px auto 22px}
+  .wheel-name{width:34px;height:102px;font-size:clamp(12px,1.05vw,16px);padding:4px}
+  .wheel-label{font-size:11px}
+  .wheel-center{font-size:15px}
+  .result{padding:13px;min-height:62px}
+  .result strong{font-size:25px}
+  .card-actions{gap:12px}
+  .card-actions button{padding:13px 18px;font-size:14px}
+  #wheel-allchampions .wheel-name.all-wheel-name{width:16px;max-width:16px;height:78px;font-size:7.2px}
+  #wheel-allchampions .wheel-label{font-size:9px}
+  #wheel-allchampions .wheel-center{font-size:10px}
+}
+@media (min-width: 1600px) {
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .card{padding:20px}
+  .wheel-wrap{width:min(450px,100%)}
+}
 </style>
 </head>
 <body>
